@@ -15,3 +15,5 @@ How do spatial and temporal patterns of crime in Washington DC relate to the eco
 [Session2](FinalProject2.ipynb)
 
 [Session2 Report](ProjectReport.md)
+
+[Session3 Report](Final Project Report.md)
