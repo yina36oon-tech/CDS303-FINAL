@@ -20,4 +20,6 @@ Where and when does crime happen across Washington, DC census tracts in 2025, an
 
 [Session2](FinalProject2.ipynb)
 
-[Session2 Report](ProjectReport.md)
+[Report on Session2](ProjectReport.md)
+
+[Final Project Report](<Final Project Report.md>)
