@@ -40,6 +40,8 @@ We used three public datasets from Open Data DC: Crime Incidents in 2025 from th
 
 All eight variables were standardized to mean 0 and standard deviation 1, because their units range from shares between 0 and 1 to incomes in the hundreds of thousands. Three components have eigenvalues above 1. Together they explain **75.1% of the variation** (PC1 38.9%, PC2 20.9%, PC3 15.3%). 
 
+<img width="718" height="527" alt="image" src="https://github.com/user-attachments/assets/b70de694-aec8-46d3-a9d3-0b3175bcc604" />
+
 - Mean income and employment point the same way, and poverty points the opposite way.
 - Violent crime and the midnight share point toward poverty.
 - Property crime and the evening share point upward, mostly separate from income. The day share points the opposite way.
@@ -76,6 +78,8 @@ A silhouette score of 0.15 means the clusters are real but overlap so many tract
 | 3 | Busy Evening Property-Crime Areas | 43 | 21.3% |
 | 4 | High Poverty, Low Employment, Late-Night Violence | 45 | 22.3% |
 | | **Total** | **202** | **100%** |
+
+<img width="780" height="619" alt="image" src="https://github.com/user-attachments/assets/df2c4395-8590-4653-a2fd-7578ab7a7906" />
 
 ## 4. Cluster Profiles and Interpretation
 
@@ -140,6 +144,8 @@ High accuracy here is expected, because the model uses the same variables that p
 ## 6. SHAP Analysis and Interpretation
 
 We applied SHAP to the trained Random Forest, explaining the 41 test tracts.
+
+<img width="784" height="433" alt="image" src="https://github.com/user-attachments/assets/0141302f-4bf5-4fbc-9bd2-118741003b17" />
 
 ### 6.A Global feature importance
 
