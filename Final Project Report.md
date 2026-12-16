@@ -201,6 +201,8 @@ Routine activity theory, which explains crime as the meeting of an offender and 
 
 ## 9. Future Improvements
 
+Our research explores the patterns between crime incidents and the socioeconomic status of DC neighborhoods. Each cluster we obtained has its own distinct pattern that demonstrates the observed relationship between the variables; however, the relationship between only two datasets isn't sufficient to explain other variables that lead to such results, such as offenders' motivations and environmental factors. Additional datasets on security cameras in DC neighborhoods, care and support communities (such as shelters), and addiction or other mental health issues could have added more insight into the crime patterns in DC. We also could have considered the density of each neighborhood during feature selection so that we would have had more context on urban conditions.
+
 ## References
 
 - Cohen, L. E., & Felson, M. (1979). Social change and crime rate trends: A routine activity approach. *American Sociological Review, 44*(4), 588–608. https://doi.org/10.2307/2094589
