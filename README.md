@@ -24,6 +24,6 @@ Where and when does crime happen across Washington, DC census tracts in 2025, an
 
 [Final Project Report](<Final Project Report.md>)
 
-## Generative AI Disclosure
+### Generative AI Disclosure
 
 We used AI to help interpret our clustering and SHAP results, find background sources, and edit this report. All data processing, analysis and code were done by our team, and we reviewed and verified all AI-assisted content against our notebook results.
