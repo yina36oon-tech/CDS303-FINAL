@@ -103,3 +103,108 @@ Cluster 2 is close to average on almost every variable. Its clearest traits are 
 
 It is the largest group and has no strong pattern. It is spread across the city and acts partly as a middle group for tracts that do not fit the other three profiles.
 
+### Unexpected and interesting patterns
+
+- **Property crime does not follow poverty.** It peaks in Cluster 3, where income is above average and employment is the highest, not in the poorest cluster.
+- **The richest areas are not crime-free but their crime just happens at a different time.** Cluster 1 has the lowest midnight share and the highest day share.
+- **Each type of area has its own crime clock:** daytime in Cluster 1, evening in Cluster 3, and midnight in Cluster 4 (and to a lesser degree Cluster 2).
+
+## 5. Classification Methodology and Performance
+
+### 5.1 Model choice and setup
+
+We used a **Random Forest** classifier.
+
+- **Target:** the K-means cluster label (1 to 4).
+- **Inputs:** the eight standardized variables in Table 1. No cluster labels, tract identifiers or variables derived from cluster membership were used.
+- **Split:** 80% training (161 tracts) and 20% test (41 tracts) with `random_state = 42`.
+- **Settings:** 100 trees (`n_estimators = 100`), `random_state = 42`, other parameters at defaults.
+
+### 5.2 Performance
+
+The model classified **36 of 41 test tracts correctly (88% accuracy)**, with macro-average precision 0.91, recall 0.87 and F1-score 0.87. Training precision was 1.00, so the model fits the training data perfectly.
+
+**Table 2. Confusion matrix on the test set (rows = actual, columns = predicted; correct predictions in bold)**
+
+| Actual \ Predicted | 1 | 2 | 3 | 4 |
+|---|--:|--:|--:|--:|
+| 1 · Wealthy daytime | **11** | 0 | 0 | 0 |
+| 2 · Average, mixed | 0 | **11** | 0 | 1 |
+| 3 · Evening property | 0 | 4 | **5** | 0 |
+| 4 · Late-night violence | 0 | 0 | 0 | **9** |
+
+Clusters 1 and 4, the two extremes, were classified almost perfectly. Four of the five errors were Cluster 3 tracts predicted as Cluster 2, and one Cluster 2 tract was predicted as Cluster 4. This can be connected to the cluster interpretation earlier, since Cluster 2 had no specific pattern the two clusters could have similarities that led to the incorrect predictions. This overlap is also shown by the silhouette score: some busy tracts are only moderately busy and sit near the average profile.
+
+High accuracy here is expected, because the model uses the same variables that produced the clusters. We therefore treat it as a check that the clusters are separable.
+
+## 6. SHAP Analysis and Interpretation
+
+We applied SHAP to the trained Random Forest, explaining the 41 test tracts.
+
+### 6.A Global feature importance
+
+Ranked by mean absolute SHAP value across all clusters, **midnight share and mean income are the most influential variables overall**, followed by employment rate and violent crime rate, then poverty, property crime, evening share and day share. The last few matter less overall, but some of them matter strongly for one cluster.
+
+### 6.B Cluster-specific feature importance
+
+The per-cluster SHAP summary plots show how each variable pushes a tract toward (positive SHAP) or away from (negative SHAP) each cluster.
+
+- **Cluster 1 (Wealthy daytime).** A **low midnight share** is the strongest signal. High mean income, a low violent crime rate, a high day share and low poverty also push tracts into this cluster.
+- **Cluster 2 (Average, mixed).** A **higher midnight share** pushes toward it and a low midnight share pushes away. Very high income pushes away, while low-to-moderate income and fairly high employment push toward it. High violent or property crime and a high evening share push away. The cluster is defined mostly by *not* having any extreme value.
+- **Cluster 3 (Evening property).** A **high property crime rate** is by far the strongest signal, followed by a high evening share and a low day share. Higher employment and above-average violent crime also push toward this cluster.
+- **Cluster 4 (Late-night violence).** **Low employment** is the strongest signal, followed by high poverty, high violent crime and low income. A high midnight share pushes toward it only a little.
+
+So the clusters depend on different sets of variables: income and timing for Cluster 1, property crime and the evening for Cluster 3, and employment and poverty for Cluster 4.
+
+### 6.C Comparison with the cluster profiles
+
+The SHAP results agree with the clusters profiles in Section 4. The variables with the most extreme cluster means (Cluster 4's poverty and employment, Cluster 3's property crime and evening share, Cluster 1's income and midnight share) are also the variables the model relies on most for those clusters.
+
+Three patterns were not obvious from the profiles alone:
+
+- For Cluster 4, **employment matters more than violent crime or even poverty**. The profile shows all three are extreme, but the model separates this cluster mainly by low employment.
+- Midnight share is the most important variable overall mainly because of its **absence** in Cluster 1, rather than its presence in Cluster 4, where it ranks only fifth.
+- Cluster 2, which looks featureless in the profile table, is recognized by a specific combination: moderate income, decent employment and relatively more midnight than evening crime.
+
+**Variables that matter for one cluster but not others.** Property crime is decisive for Cluster 3 but plays a small role elsewhere. Employment is the top signal for Cluster 4 but nearly irrelevant for Cluster 1. Day share matters for Clusters 1 and 3 and hardly at all for Cluster 4.
+
+SHAP explains the predictions of our model. It shows which variables the model uses to tell the clusters apart, not what causes crime in any neighborhood.
+
+## 7. Key Findings and Practical Implications
+
+### 7.1 Key findings
+
+1. **Poverty, low employment and late-night violence go together.** The most disadvantaged cluster has the highest violent crime rate, the lowest employment and the largest share of crime at midnight. SHAP identifies low employment as this cluster's strongest signal.
+2. **Property crime peaks in busy working areas, not in the poorest ones.** Theft is highest in Cluster 3, where income is slightly above average and employment is the highest.
+3. **Each type of area has its own crime clock.** Crime in wealthy areas happens mostly by day, in busy areas in the evening and in the poorest areas at midnight. Midnight share is the most important variable in the SHAP analysis.
+
+These findings agree with outside evidence. DC's Building Blocks gun violence program found that 151 blocks, 2% of the city's blocks, accounted for 41% of violent offenses involving gunshots (Executive Office of the Mayor, 2021). Our Cluster 4 shows the same result of presence of violence in the high-poverty tracts. 
+
+Routine activity theory, which explains crime as the meeting of an offender and a target with no one watching (Cohen & Felson, 1979), fits findings 2 and 3: busy areas offer more targets, and timing follows when homes are empty or crowds gather.
+
+### 7.3 Practical implications
+
+**DC Metropolitan Police Department.** The clusters give each tract a profile of crime type and time, not just a crime count. The MPD could compare their district's tracts by cluster and schedule accordingly: violence-focused coverage at midnight in Cluster 4 tracts, theft-focused presence in the evening in Cluster 3 corridors. Tracts that the classifier finds hard to place are candidates for further review.
+
+**DOES and ONSE.** Cluster 4 is where low employment, high poverty and violent crime overlap, and SHAP shows employment is its strongest marker. This supports combining job programs and violence-prevention outreach in the Cluster 4 tracts rather than running them separately. Comparing these tracts with where programs already operate would show gaps in coverage.
+
+**Nonprofits.** The cluster labels let a nonprofit find tracts with the same profile as one where a program already works, and use the tract-level statistics in Tables 3 and 4 as evidence of need in grant applications.
+
+**Small business owners.** A tract's cluster tells an owner what kind of incident is most common and when. In Cluster 3, evening theft is the main risk, so security spending would focus on theft prevention during evening hours rather than on overall crime counts.
+
+## 8. Limitations
+
+- **Data.** One year of reported crime only, so unreported crime is missing. ACS values are five-year estimates with sampling error and cover a different period than the 2025 crime data. Four tracts were excluded for missing income.
+- **Clustering.** The silhouette score of 0.15 shows overlapping clusters, and the choice of k = 4 was partly a judgment about interpretability. 
+- **Classification.** The classifier uses the same variables that created the clusters, so its accuracy is partly circular. The test set has only 41 tracts, so accuracy could change by several points with a different split. Perfect training precision indicates some overfitting.
+- **Interpretation.** SHAP explains the model's predictions, not causes. It was computed on 41 test tracts, so the per-cluster results rest on 9 to 12 tracts each.
+
+## 9. Future Improvements
+
+## References
+
+- Cohen, L. E., & Felson, M. (1979). Social change and crime rate trends: A routine activity approach. *American Sociological Review, 44*(4), 588–608. https://doi.org/10.2307/2094589
+- DC GIS. (2020). *Census Tracts in 2020* [Data set]. Open Data DC. https://opendata.dc.gov/datasets/DCGIS::census-tracts-in-2020
+- DC Office of Planning. *ACS 5-Year Economic Characteristics DC Census Tract* (Table DP03) [Data set]. Open Data DC. https://opendata.dc.gov/datasets/DCGIS::acs-5-year-economic-characteristics-dc-census-tract
+- Executive Office of the Mayor. (2021). *Mayor Bowser launches first-of-its-kind Gun Violence Prevention Emergency Operations Center* [Press release]. https://mayor.dc.gov/release/mayor-bowser-launches-first-its-kind-gun-violence-prevention-emergency-operations-center
+- Metropolitan Police Department. (2025). *Crime Incidents in 2025* [Data set]. Open Data DC. https://opendata.dc.gov/datasets/DCGIS::crime-incidents-in-2025
