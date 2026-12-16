@@ -184,13 +184,13 @@ Routine activity theory, which explains crime as the meeting of an offender and 
 
 ### 7.3 Practical implications
 
-**DC Metropolitan Police Department.** The clusters give each tract a profile of crime type and time, not just a crime count. The MPD could compare their district's tracts by cluster and schedule accordingly: violence-focused coverage at midnight in Cluster 4 tracts, theft-focused presence in the evening in Cluster 3 corridors. Tracts that the classifier finds hard to place are candidates for further review.
+**DC Metropolitan Police Department:** The clusters give each tract a profile of crime type and time, not just a crime count. The MPD could compare their district's tracts by cluster and schedule accordingly: violence-focused coverage at midnight in Cluster 4 tracts, theft-focused presence in the evening in Cluster 3 corridors. Tracts that the classifier finds hard to place are candidates for further review.
 
-**DOES and ONSE.** Cluster 4 is where low employment, high poverty and violent crime overlap, and SHAP shows employment is its strongest marker. This supports combining job programs and violence-prevention outreach in the Cluster 4 tracts rather than running them separately. Comparing these tracts with where programs already operate would show gaps in coverage.
+**DOES and ONSE:** Cluster 4 is where low employment, high poverty and violent crime overlap, and SHAP shows employment is its strongest marker. This supports combining job programs and violence-prevention outreach in the Cluster 4 tracts rather than running them separately. Comparing these tracts with where programs already operate would show gaps in coverage.
 
-**Nonprofits.** The cluster labels let a nonprofit find tracts with the same profile as one where a program already works, and use the tract-level statistics in Tables 3 and 4 as evidence of need in grant applications.
+**Nonprofits:** The cluster labels let a nonprofit find tracts with the same profile as one where a program already works, and use the tract-level statistics in Tables 3 and 4 as evidence of need in grant applications.
 
-**Small business owners.** A tract's cluster tells an owner what kind of incident is most common and when. In Cluster 3, evening theft is the main risk, so security spending would focus on theft prevention during evening hours rather than on overall crime counts.
+**Small business owners:** A tract's cluster tells an owner what kind of incident is most common and when. In Cluster 3, evening theft is the main risk, so security spending would focus on theft prevention during evening hours rather than on overall crime counts.
 
 ## 8. Limitations
 
