@@ -194,10 +194,10 @@ Routine activity theory, which explains crime as the meeting of an offender and 
 
 ## 8. Limitations
 
-- **Data.** One year of reported crime only, so unreported crime is missing. ACS values are five-year estimates with sampling error and cover a different period than the 2025 crime data. Four tracts were excluded for missing income.
-- **Clustering.** The silhouette score of 0.15 shows overlapping clusters, and the choice of k = 4 was partly a judgment about interpretability. 
-- **Classification.** The classifier uses the same variables that created the clusters, so its accuracy is partly circular. The test set has only 41 tracts, so accuracy could change by several points with a different split. Perfect training precision indicates some overfitting.
-- **Interpretation.** SHAP explains the model's predictions, not causes. It was computed on 41 test tracts, so the per-cluster results rest on 9 to 12 tracts each.
+- **Data:** One year of reported crime only, so unreported crime is missing. ACS values are five-year estimates with sampling error and cover a different period than the 2025 crime data. Four tracts were excluded for missing income.
+- **Clustering:** The silhouette score of 0.15 shows overlapping clusters, and the choice of k = 4 was partly a judgment about interpretability. 
+- **Classification:** The classifier uses the same variables that created the clusters, so its accuracy is partly circular. The test set has only 41 tracts, so accuracy could change by several points with a different split. Perfect training precision indicates some overfitting.
+- **Interpretation:** SHAP explains the model's predictions, not causes. It was computed on 41 test tracts, so the per-cluster results rest on 9 to 12 tracts each.
 
 ## 9. Future Improvements
 
